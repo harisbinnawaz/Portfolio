@@ -9,40 +9,42 @@ import { SectionDivider } from "@/components/ui/SectionDivider";
 import {
   getAchievements,
   getExperience,
+  getProfile,
   getMechanicsVideos,
   getTechArsenal,
 } from "@/lib/data/fetch";
 
 export default async function HomePage() {
-  const [experience, mechanics, achievements, arsenal] = await Promise.all([
+  const [experience, mechanics, achievements, arsenal, profile] = await Promise.all([
     getExperience(),
     getMechanicsVideos(),
     getAchievements(),
     getTechArsenal(),
+    getProfile(),
   ]);
 
   return (
     <main className="min-h-screen bg-charcoal-950">
-      <Navigation />
-      <Hero />
+      <Navigation profile={profile} />
+      <Hero profile={profile} />
       <SectionDivider />
       <section className="px-6 py-section md:px-16 lg:px-24">
-        <ExperienceTimeline items={experience} />
+        <ExperienceTimeline title={profile.work_heading} items={experience} />
       </section>
       <SectionDivider />
       <section className="px-6 py-section md:px-16 lg:px-24">
-        <MechanicsGallery items={mechanics.items} featuredId={mechanics.featuredId} />
+        <MechanicsGallery title={profile.mechanics_heading} subtitle={profile.mechanics_intro} items={mechanics.items} featuredId={mechanics.featuredId} />
       </section>
       <SectionDivider />
       <section className="px-6 py-section md:px-16 lg:px-24">
-        <AchievementsBento items={achievements} />
+        <AchievementsBento title={profile.achievements_heading} items={achievements} />
       </section>
       <SectionDivider />
       <section className="px-6 py-section md:px-16 lg:px-24">
-        <TechnicalArsenal arsenal={arsenal} />
+        <TechnicalArsenal title={profile.skills_heading} arsenal={arsenal} />
       </section>
       <SectionDivider />
-      <Footer />
+      <Footer profile={profile} />
     </main>
   );
 }

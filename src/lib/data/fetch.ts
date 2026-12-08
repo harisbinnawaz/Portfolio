@@ -1,3 +1,4 @@
+import { defaultProfile, type PortfolioProfile } from "./profile";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { DEFAULT_SITE_SETTINGS } from "@/lib/theme/defaults";
@@ -99,4 +100,11 @@ export function resolveSiteSettings(row: DbSiteSettings | null): Omit<
     card_background: row.card_background ?? DEFAULT_SITE_SETTINGS.card_background,
     border_color: row.border_color ?? DEFAULT_SITE_SETTINGS.border_color,
   };
+}
+
+export async function getProfile(): Promise<PortfolioProfile> {
+  if (!isSupabaseConfigured()) return defaultProfile;
+  const supabase = await createClient();
+  const { data } = await supabase.from("portfolio_profile").select("*").eq("id", 1).maybeSingle();
+  return data ?? defaultProfile;
 }

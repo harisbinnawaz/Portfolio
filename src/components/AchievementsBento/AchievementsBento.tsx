@@ -3,13 +3,14 @@ import type { AchievementItem } from "@/types";
 import { BentoCard } from "./BentoCard";
 
 interface AchievementsBentoProps {
+  title: string;
   items: AchievementItem[];
 }
 
-export function AchievementsBento({ items }: AchievementsBentoProps) {
+export function AchievementsBento({ title, items }: AchievementsBentoProps) {
   return (
     <div id="recognition">
-      <SectionHeading title="Recognition & Leadership" />
+      <SectionHeading title={title} />
 
       <div className="grid grid-cols-6 gap-4">
         {items.map((item) => (

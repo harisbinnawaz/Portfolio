@@ -102,16 +102,17 @@ function ExperienceCard({ item, index }: { item: ExperienceItem; index: number }
 }
 
 interface ExperienceTimelineProps {
+  title: string;
   items: ExperienceItem[];
 }
 
-export function ExperienceTimeline({ items }: ExperienceTimelineProps) {
+export function ExperienceTimeline({ title, items }: ExperienceTimelineProps) {
   const reducedMotion = useReducedMotion();
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
 
   return (
     <div id="work">
-      <SectionHeading title="Professional Tenure" />
+      <SectionHeading title={title} />
 
       <div className="relative md:grid md:grid-cols-[1fr_2fr] md:gap-8">
         <div

@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 
 const NAV = [
   { href: "/admin", label: "Overview", exact: true },
+  { href: "/admin/profile", label: "Profile & links" },
   { href: "/admin/experience", label: "Experience" },
   { href: "/admin/mechanics", label: "Mechanics" },
   { href: "/admin/achievements", label: "Achievements" },

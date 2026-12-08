@@ -7,16 +7,17 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { TechSkill } from "@/types";
 
 interface TechnicalArsenalProps {
+  title: string;
   arsenal: Record<string, TechSkill[]>;
 }
 
-export function TechnicalArsenal({ arsenal }: TechnicalArsenalProps) {
+export function TechnicalArsenal({ title, arsenal }: TechnicalArsenalProps) {
   const reducedMotion = useReducedMotion();
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
 
   return (
     <div id="arsenal">
-      <SectionHeading title="Technical Arsenal" />
+      <SectionHeading title={title} />
 
       <motion.div
         ref={ref}

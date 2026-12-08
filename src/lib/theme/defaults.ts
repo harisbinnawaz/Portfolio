@@ -1,9 +1,9 @@
 import type { DbSiteSettings } from "@/types/database";
 
 export const DEFAULT_SITE_SETTINGS: Omit<DbSiteSettings, "id" | "updated_at"> = {
-  site_title: "[Your Full Name] — Senior Software & Game Tools Engineer",
+  site_title: "Engineering Portfolio",
   seo_description:
-    "Portfolio of a seasoned Software & Game Tools Engineer specializing in real-time systems, engine tooling, and scalable architecture.",
+    "Mobile and web game engineering portfolio.",
   background_primary: "#0a0a0a",
   background_secondary: "#111111",
   text_primary: "#f5f0e8",

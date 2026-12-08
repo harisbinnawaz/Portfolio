@@ -1,5 +1,7 @@
 "use client";
 
+import type { PortfolioProfile } from "@/lib/data/profile";
+
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -13,9 +15,9 @@ const NAV_LINKS = [
   { label: "Contact", href: "#contact" },
 ] as const;
 
-const RESUME_LINK = "[Insert Resume PDF Link]";
 
-export function Navigation() {
+
+export function Navigation({ profile }: { profile: PortfolioProfile }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const reducedMotion = useReducedMotion();
@@ -53,7 +55,7 @@ export function Navigation() {
           className="font-serif text-lg tracking-wide text-luxury-gold transition-opacity hover:opacity-80"
           aria-label="Home"
         >
-          [YN]
+          {profile.initials || profile.display_name || "Home"}
         </a>
 
         <ul className="hidden items-center gap-8 md:flex">
@@ -67,14 +69,14 @@ export function Navigation() {
               </a>
             </li>
           ))}
-          <li>
+          {profile.resume_url && <li>
             <a
-              href={RESUME_LINK}
+              href={profile.resume_url}
               className="border border-luxury-gold/50 px-4 py-2 text-sm tracking-wide text-luxury-gold transition-colors duration-300 hover:bg-luxury-gold hover:text-charcoal-950"
             >
               Resume
             </a>
-          </li>
+          </li>}
         </ul>
 
         <button
@@ -126,15 +128,15 @@ export function Navigation() {
                   </a>
                 </li>
               ))}
-              <li className="pt-4">
+              {profile.resume_url && <li className="pt-4">
                 <a
-                  href={RESUME_LINK}
+                  href={profile.resume_url}
                   className="inline-block border border-luxury-gold/50 px-5 py-2.5 text-sm tracking-wide text-luxury-gold transition-colors hover:bg-luxury-gold hover:text-charcoal-950"
                   onClick={() => setMobileOpen(false)}
                 >
                   Resume
                 </a>
-              </li>
+              </li>}
             </ul>
           </motion.div>
         )}

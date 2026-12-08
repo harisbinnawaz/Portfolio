@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 const SECTIONS = [
+  { href: "/admin/profile", title: "Profile & links", description: "Edit your introduction, education, section headings and public contact links." },
   {
     href: "/admin/experience",
     title: "Professional Tenure",

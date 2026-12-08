@@ -1,5 +1,7 @@
 "use client";
 
+import type { PortfolioProfile } from "@/lib/data/profile";
+
 import { motion } from "framer-motion";
 import { fadeUpVariant, staggerContainer, useReducedMotion } from "@/lib/motion";
 
@@ -7,7 +9,7 @@ const GRAIN_SVG = encodeURIComponent(
   `<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)" opacity="1"/></svg>`
 );
 
-export function Hero() {
+export function Hero({ profile }: { profile: PortfolioProfile }) {
   const reducedMotion = useReducedMotion();
 
   return (
@@ -44,16 +46,14 @@ export function Hero() {
           variants={fadeUpVariant}
           className="mb-6 font-mono text-xs uppercase tracking-[0.3em] text-luxury-gold/70"
         >
-          [Insert Discipline Line — e.g., Software Engineering · Game Systems · Engine
-          Architecture]
+          {profile.role}
         </motion.p>
 
         <motion.h1
           variants={fadeUpVariant}
           className="font-serif text-display-2xl leading-[1.05] text-luxury-ivory"
         >
-          [Insert First Name]
-          <span className="block text-luxury-warm/60">[Insert Last Name]</span>
+          {profile.display_name || "Engineering Portfolio"}
         </motion.h1>
 
         <motion.div variants={fadeUpVariant} className="my-8 h-px w-16 bg-luxury-gold/50" />
@@ -62,11 +62,7 @@ export function Hero() {
           variants={fadeUpVariant}
           className="max-w-2xl font-sans text-lg font-light leading-relaxed text-luxury-silver md:text-xl"
         >
-          [Insert Sentence 1 — what you engineer and at what level of scale or complexity.]{" "}
-          [Insert Sentence 2 — your core technical identity: systems thinking, tooling
-          ownership, optimization focus.]{" "}
-          [Insert Sentence 3 — optional: the type of work environments or challenges
-          you&apos;re drawn to.]
+          {profile.intro}
         </motion.p>
 
         <motion.div variants={fadeUpVariant} className="mt-10 flex flex-wrap gap-4">
@@ -74,14 +70,14 @@ export function Hero() {
             href="#mechanics"
             className="bg-luxury-gold px-7 py-3 font-sans text-sm font-medium tracking-wide text-charcoal-950 transition-colors duration-300 hover:bg-luxury-warm"
           >
-            Explore Architecture
+            View projects
           </a>
-          <a
-            href="[Insert Resume PDF Link]"
+          {profile.resume_url && <a
+            href={profile.resume_url}
             className="border border-luxury-warm/30 px-7 py-3 font-sans text-sm font-light tracking-wide text-luxury-warm/70 transition-all duration-300 hover:border-luxury-warm hover:text-luxury-warm"
           >
-            View Executive Resume
-          </a>
+            View résumé
+          </a>}
         </motion.div>
       </motion.div>
 
