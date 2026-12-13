@@ -60,7 +60,7 @@ export function Hero({ profile }: { profile: PortfolioProfile }) {
 
         <motion.p
           variants={fadeUpVariant}
-          className="max-w-2xl font-sans text-lg font-light leading-relaxed text-luxury-silver md:text-xl"
+          className="max-w-2xl whitespace-pre-line font-sans text-lg font-light leading-relaxed text-luxury-silver md:text-xl"
         >
           {profile.intro}
         </motion.p>
