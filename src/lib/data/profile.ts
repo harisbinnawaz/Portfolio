@@ -32,8 +32,8 @@ export const defaultProfile: PortfolioProfile = {
   linkedin_url: "",
   contact_email: "",
   work_heading: "Experience",
-  mechanics_heading: "Mechanics & Systems",
+  mechanics_heading: "Selected Projects",
   mechanics_intro: "",
-  achievements_heading: "Recognition",
+  achievements_heading: "Achievements",
   skills_heading: "Technical Skills",
 };

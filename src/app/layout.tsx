@@ -22,7 +22,6 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "en_US",
       title,
       description,
-      images: [{ url: "/og-image.png", width: 1200, height: 630 }],
     },
   };
 }

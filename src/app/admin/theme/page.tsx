@@ -70,7 +70,9 @@ export default function AdminThemePage() {
   }, [applyPreview]);
 
   useEffect(() => {
-    void load();
+    let active = true;
+    queueMicrotask(() => { if (active) void load(); });
+    return () => { active = false; };
   }, [load]);
 
   const updateColor = (key: ColorKey, value: string) => {

@@ -1,9 +1,4 @@
-"use client";
-
-import { useInView } from "react-intersection-observer";
-import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { fadeUpVariant, useReducedMotion } from "@/lib/motion";
 
 interface SectionHeadingProps {
   eyebrow?: string;
@@ -18,19 +13,13 @@ export function SectionHeading({
   subtitle,
   align = "left",
 }: SectionHeadingProps) {
-  const reducedMotion = useReducedMotion();
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.2 });
 
   return (
-    <motion.div
-      ref={ref}
-      initial={reducedMotion ? false : "hidden"}
-      animate={inView ? "visible" : "hidden"}
-      variants={fadeUpVariant}
+    <div
       className={cn("mb-12", align === "center" && "mx-auto text-center")}
     >
       {eyebrow && (
-        <p className="mb-3 font-mono text-xs uppercase tracking-[0.3em] text-luxury-gold/60">
+        <p className="mb-3 font-mono text-xs uppercase tracking-[0.3em] text-luxury-gold">
           {eyebrow}
         </p>
       )}
@@ -44,13 +33,13 @@ export function SectionHeading({
       {subtitle && (
         <p
           className={cn(
-            "max-w-xl font-sans text-base font-light text-luxury-silver/70",
+            "max-w-xl font-sans text-base font-light text-luxury-silver",
             align === "center" && "mx-auto"
           )}
         >
           {subtitle}
         </p>
       )}
-    </motion.div>
+    </div>
   );
 }

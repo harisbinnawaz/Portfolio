@@ -31,6 +31,13 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  :focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 4px; }
+  :where(#recognition, #arsenal, #contact) { scroll-margin-top: 6rem; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+  }
+
   ::selection {
     background-color: color-mix(in srgb, var(--accent-primary) 20%, transparent);
     color: var(--text-primary);

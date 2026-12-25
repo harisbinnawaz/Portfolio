@@ -14,7 +14,7 @@ export function Footer({ profile }: { profile: PortfolioProfile }) {
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <h2 className="font-serif text-2xl text-luxury-ivory">{profile.display_name}</h2>
-          <p className="mt-2 font-sans text-sm text-luxury-silver/70">
+          <p className="mt-2 font-sans text-sm text-luxury-silver">
             {profile.role}
           </p>
           <p className="mt-4 font-sans text-sm font-light text-luxury-warm/70">
@@ -23,7 +23,7 @@ export function Footer({ profile }: { profile: PortfolioProfile }) {
           <p className="font-sans text-sm font-light text-luxury-warm/70">
             {profile.university}
           </p>
-          <p className="mt-2 font-mono text-xs text-luxury-silver/50">{profile.cgpa && `CGPA: ${profile.cgpa}`}</p>
+          <p className="mt-2 font-mono text-xs text-luxury-silver">{profile.cgpa && `CGPA: ${profile.cgpa}`}</p>
 
           <ul className="mt-8 space-y-3">
             {links.map((link) => (
@@ -34,7 +34,7 @@ export function Footer({ profile }: { profile: PortfolioProfile }) {
                   rel="noopener noreferrer"
                   className="group flex items-center gap-3 text-luxury-warm/80 transition-colors hover:text-luxury-gold"
                 >
-                  <span className="font-mono text-xs uppercase tracking-widest text-luxury-gold/60">
+                  <span className="font-mono text-xs uppercase tracking-widest text-luxury-gold">
                     {link.label}
                   </span>
                 </a>
@@ -44,7 +44,7 @@ export function Footer({ profile }: { profile: PortfolioProfile }) {
         </div>
 
         {profile.contact_email && (
-          <a className="self-start text-luxury-gold underline" href={`mailto:${profile.contact_email}`}>
+          <a className="break-all self-start text-luxury-gold underline" href={`mailto:${profile.contact_email}`}>
             Email {profile.contact_email}
           </a>
         )}
@@ -53,10 +53,9 @@ export function Footer({ profile }: { profile: PortfolioProfile }) {
       <div className="divider my-10" />
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="font-mono text-xs text-luxury-silver/30">
+        <p className="font-mono text-xs text-luxury-silver">
           © {year} {profile.display_name}. All rights reserved.
         </p>
-        <p className="font-mono text-xs text-luxury-silver/30">Crafted with precision.</p>
       </div>
     </footer>
   );

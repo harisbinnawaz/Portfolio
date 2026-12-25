@@ -4,22 +4,22 @@ const SECTIONS = [
   { href: "/admin/profile", title: "Profile & links", description: "Edit your introduction, education, section headings and public contact links." },
   {
     href: "/admin/experience",
-    title: "Professional Tenure",
+    title: "Experience",
     description: "Manage roles, outcomes, and technical highlights.",
   },
   {
     href: "/admin/mechanics",
-    title: "Mechanics & Systems",
-    description: "Upload videos, thumbnails, and feature flagship work.",
+    title: "Selected Projects",
+    description: "Edit case studies, media, drafts and publication order.",
   },
   {
     href: "/admin/achievements",
-    title: "Recognition",
+    title: "Achievements",
     description: "Edit bento achievements and certificate PDFs.",
   },
   {
     href: "/admin/arsenal",
-    title: "Technical Arsenal",
+    title: "Technical Expertise",
     description: "Organize skill categories and proficiency levels.",
   },
   {

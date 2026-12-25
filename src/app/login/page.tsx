@@ -18,7 +18,7 @@ export default function LoginPage() {
     setError(null);
 
     const supabase = createClient();
-    const { error: authError } = await supabase.auth.signInWithPassword({ email, password });
+    const { data, error: authError } = await supabase.auth.signInWithPassword({ email, password });
 
     if (authError) {
       setError(authError.message);
@@ -26,6 +26,12 @@ export default function LoginPage() {
       return;
     }
 
+    if (data.user?.app_metadata?.portfolio_admin !== true) {
+      await supabase.auth.signOut();
+      setError("Administrator access required.");
+      setLoading(false);
+      return;
+    }
     router.push("/admin");
     router.refresh();
   };
@@ -42,7 +48,7 @@ export default function LoginPage() {
       />
 
       <div className="relative w-full max-w-md border border-charcoal-600/40 bg-charcoal-900/80 p-10">
-        <p className="font-mono text-xs uppercase tracking-[0.3em] text-luxury-gold/60">
+        <p className="font-mono text-xs uppercase tracking-[0.3em] text-luxury-gold">
           Secure Access
         </p>
         <h1 className="mt-3 font-serif text-3xl text-luxury-ivory">Admin Sign In</h1>

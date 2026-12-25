@@ -5,11 +5,10 @@ import { DEFAULT_SITE_SETTINGS } from "@/lib/theme/defaults";
 import {
   mapAchievement,
   mapExperience,
-  mapMechanicsVideo,
   mapTechArsenal,
 } from "@/lib/data/mappers";
 import type { DbSiteSettings } from "@/types/database";
-import type { AchievementItem, ExperienceItem, VideoItem } from "@/types";
+import type { AchievementItem, ExperienceItem } from "@/types";
 
 export async function getSiteSettings(): Promise<DbSiteSettings | null> {
   if (!isSupabaseConfigured()) return null;
@@ -31,26 +30,6 @@ export async function getExperience(): Promise<ExperienceItem[]> {
 
   if (!data) return [];
   return data.map(mapExperience);
-}
-
-export async function getMechanicsVideos(): Promise<{
-  items: VideoItem[];
-  featuredId: string | undefined;
-}> {
-  if (!isSupabaseConfigured()) return { items: [], featuredId: undefined };
-
-  const supabase = await createClient();
-  const { data } = await supabase
-    .from("mechanics_videos")
-    .select("*")
-    .order("sort_order", { ascending: true });
-
-  if (!data) return { items: [], featuredId: undefined };
-
-  const featured = data.find((row) => row.featured);
-  const items = data.map(mapMechanicsVideo);
-
-  return { items, featuredId: featured?.id };
 }
 
 export async function getAchievements(): Promise<AchievementItem[]> {

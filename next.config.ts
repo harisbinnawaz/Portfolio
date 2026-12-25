@@ -4,9 +4,7 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
-  experimental: {
-    optimizeCss: true,
-  },
+  devIndicators: false,
 };
 
 export default nextConfig;

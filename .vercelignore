@@ -1,0 +1,5 @@
+
+.portfolio-local/
+.vercel/local-qa/
+.env*
+!.env.example

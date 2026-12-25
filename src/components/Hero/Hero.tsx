@@ -3,13 +3,23 @@
 import type { PortfolioProfile } from "@/lib/data/profile";
 
 import { motion } from "framer-motion";
-import { fadeUpVariant, staggerContainer, useReducedMotion } from "@/lib/motion";
+import {
+  fadeUpVariant,
+  staggerContainer,
+  useReducedMotion,
+} from "@/lib/motion";
 
 const GRAIN_SVG = encodeURIComponent(
-  `<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)" opacity="1"/></svg>`
+  `<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)" opacity="1"/></svg>`,
 );
 
-export function Hero({ profile }: { profile: PortfolioProfile }) {
+export function Hero({
+  profile,
+  hasProjects,
+}: {
+  profile: PortfolioProfile;
+  hasProjects: boolean;
+}) {
   const reducedMotion = useReducedMotion();
 
   return (
@@ -17,7 +27,10 @@ export function Hero({ profile }: { profile: PortfolioProfile }) {
       className="relative flex min-h-screen flex-col justify-center overflow-hidden px-6 pb-16 pt-24 md:px-16 lg:px-24"
       aria-label="Introduction"
     >
-      <div className="pointer-events-none absolute inset-0 bg-charcoal-950" aria-hidden />
+      <div
+        className="pointer-events-none absolute inset-0 bg-charcoal-950"
+        aria-hidden
+      />
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -44,40 +57,48 @@ export function Hero({ profile }: { profile: PortfolioProfile }) {
       >
         <motion.p
           variants={fadeUpVariant}
-          className="mb-6 font-mono text-xs uppercase tracking-[0.3em] text-luxury-gold/70"
+          className="mb-4 md:mb-6 font-mono text-xs uppercase tracking-[0.3em] text-luxury-gold"
         >
           {profile.role}
         </motion.p>
 
         <motion.h1
           variants={fadeUpVariant}
-          className="font-serif text-display-2xl leading-[1.05] text-luxury-ivory"
+          className="font-serif text-[clamp(2.5rem,12vw,3.5rem)] md:text-display-2xl leading-[1.05] text-luxury-ivory"
         >
           {profile.display_name || "Engineering Portfolio"}
         </motion.h1>
 
-        <motion.div variants={fadeUpVariant} className="my-8 h-px w-16 bg-luxury-gold/50" />
+        <motion.div
+          variants={fadeUpVariant}
+          className="my-5 md:my-8 h-px w-16 bg-luxury-gold/50"
+        />
 
         <motion.p
           variants={fadeUpVariant}
-          className="max-w-2xl whitespace-pre-line font-sans text-lg font-light leading-relaxed text-luxury-silver md:text-xl"
+          className="max-w-2xl whitespace-pre-line font-sans text-base sm:text-lg font-light leading-relaxed text-luxury-silver md:text-xl"
         >
           {profile.intro}
         </motion.p>
 
-        <motion.div variants={fadeUpVariant} className="mt-10 flex flex-wrap gap-4">
+        <motion.div
+          variants={fadeUpVariant}
+          className="mt-6 md:mt-10 flex flex-wrap gap-4"
+        >
           <a
-            href="#mechanics"
+            href={hasProjects ? "#mechanics" : "#work"}
             className="bg-luxury-gold px-7 py-3 font-sans text-sm font-medium tracking-wide text-charcoal-950 transition-colors duration-300 hover:bg-luxury-warm"
           >
-            View projects
+            {hasProjects ? "View projects" : "View experience"}
           </a>
-          {profile.resume_url && <a
-            href={profile.resume_url}
-            className="border border-luxury-warm/30 px-7 py-3 font-sans text-sm font-light tracking-wide text-luxury-warm/70 transition-all duration-300 hover:border-luxury-warm hover:text-luxury-warm"
-          >
-            View résumé
-          </a>}
+          {profile.resume_url && (
+            <a
+              href={profile.resume_url}
+              className="border border-luxury-warm/30 px-7 py-3 font-sans text-sm font-light tracking-wide text-luxury-warm/70 transition-all duration-300 hover:border-luxury-warm hover:text-luxury-warm"
+            >
+              View résumé
+            </a>
+          )}
         </motion.div>
       </motion.div>
 
@@ -93,7 +114,7 @@ export function Hero({ profile }: { profile: PortfolioProfile }) {
           height="24"
           viewBox="0 0 24 24"
           fill="none"
-          className="text-luxury-gold/50"
+          className="text-luxury-gold"
           animate={reducedMotion ? undefined : { y: [0, 6, 0] }}
           transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
         >

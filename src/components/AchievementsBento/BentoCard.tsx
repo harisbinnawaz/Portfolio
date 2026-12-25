@@ -11,7 +11,7 @@ function BentoIcon({ icon }: { icon: AchievementItem["icon"] }) {
     fill: "none",
     stroke: "currentColor",
     strokeWidth: 1.5,
-    className: "text-luxury-gold/70",
+    className: "text-luxury-gold",
     "aria-hidden": true as const,
   };
 
@@ -69,54 +69,38 @@ export function BentoCard({ item }: BentoCardProps) {
       className={cn(
         sizeClasses[item.size],
         "group relative h-full rounded-sm border border-charcoal-600/30 bg-charcoal-800 p-6 transition-all duration-300 hover:border-charcoal-500/50 hover:bg-charcoal-700",
-        isLarge && "border-l-4 border-l-luxury-gold"
+        isLarge && "border-l-4 border-l-luxury-gold",
       )}
     >
-      {isLarge && (
-        <span
-          className="pointer-events-none absolute bottom-2 right-4 font-serif text-[6rem] leading-none text-luxury-gold/10"
-          aria-hidden
-        >
-          1st
-        </span>
-      )}
-
       <div className="flex items-center justify-between gap-3">
         <BentoIcon icon={item.icon} />
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-luxury-gold/60">
+        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-luxury-gold">
           {item.category}
         </span>
       </div>
 
-      <p className="mt-4 font-mono text-xs uppercase tracking-widest text-luxury-muted">
+      <p className="mt-4 font-mono text-xs uppercase tracking-widest text-luxury-gold">
         {item.label}
       </p>
-      <h3 className="mt-2 font-serif text-xl text-luxury-ivory">{item.title}</h3>
-      <p className="mt-1 font-sans text-sm text-luxury-silver/60">{item.subtitle}</p>
-      <p className="mt-2 font-sans text-sm font-light text-luxury-warm/70">{item.description}</p>
+      <h3 className="mt-2 font-serif text-xl text-luxury-ivory">
+        {item.title}
+      </h3>
+      <p className="mt-1 font-sans text-sm text-luxury-silver">
+        {item.subtitle}
+      </p>
+      <p className="mt-2 font-sans text-sm font-light text-luxury-warm/70">
+        {item.description}
+      </p>
 
       {item.pdfLink && (
-        <>
-          {isLarge ? (
-            <a
-              href={item.pdfLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-block font-mono text-xs tracking-wide text-luxury-gold transition-opacity hover:opacity-80"
-            >
-              View Certificate →
-            </a>
-          ) : (
-            <a
-              href={item.pdfLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-block font-mono text-xs tracking-wide text-luxury-gold opacity-0 transition-opacity group-hover:opacity-100"
-            >
-              View Certificate →
-            </a>
-          )}
-        </>
+        <a
+          href={item.pdfLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 inline-block font-mono text-xs tracking-wide text-luxury-gold transition-opacity hover:opacity-80"
+        >
+          View Certificate →
+        </a>
       )}
     </article>
   );

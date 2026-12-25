@@ -1,8 +1,3 @@
-"use client";
-
-import { useInView } from "react-intersection-observer";
-import { motion } from "framer-motion";
-import { fadeUpVariant, staggerContainer, useReducedMotion } from "@/lib/motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { TechSkill } from "@/types";
 
@@ -12,27 +7,20 @@ interface TechnicalArsenalProps {
 }
 
 export function TechnicalArsenal({ title, arsenal }: TechnicalArsenalProps) {
-  const reducedMotion = useReducedMotion();
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
 
   return (
     <div id="arsenal">
       <SectionHeading title={title} />
 
-      <motion.div
-        ref={ref}
+      <div
         className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
-        variants={staggerContainer}
-        initial={reducedMotion ? false : "hidden"}
-        animate={inView ? "visible" : "hidden"}
       >
         {Object.entries(arsenal).map(([category, skills]) => (
-          <motion.article
+          <article
             key={category}
-            variants={fadeUpVariant}
             className="rounded-sm border border-charcoal-600/30 bg-charcoal-800 p-6"
           >
-            <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-luxury-gold/70">
+            <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-luxury-gold">
               {category}
             </h3>
             <div className="mb-4 h-px bg-charcoal-600/40" />
@@ -45,15 +33,15 @@ export function TechnicalArsenal({ title, arsenal }: TechnicalArsenalProps) {
                   }`}
                 >
                   <span className="font-sans text-sm text-luxury-warm">{skill.name}</span>
-                  <span className="font-mono text-xs italic text-luxury-silver/50">
+                  <span className="font-mono text-xs italic text-luxury-silver">
                     {skill.proficiency}
                   </span>
                 </li>
               ))}
             </ul>
-          </motion.article>
+          </article>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }

@@ -32,7 +32,9 @@ export default function AdminArsenalPage() {
   }, []);
 
   useEffect(() => {
-    void load();
+    let active = true;
+    queueMicrotask(() => { if (active) void load(); });
+    return () => { active = false; };
   }, [load]);
 
   const addCategory = async () => {
@@ -156,8 +158,8 @@ export default function AdminArsenalPage() {
             <input className={adminInputClass} value={skillForm.name} onChange={(e) => setSkillForm((f) => ({ ...f, name: e.target.value }))} required />
           </div>
           <div>
-            <label className={adminLabelClass}>Proficiency</label>
-            <input className={adminInputClass} value={skillForm.proficiency} onChange={(e) => setSkillForm((f) => ({ ...f, proficiency: e.target.value }))} required />
+            <label className={adminLabelClass}>Proficiency (optional)</label>
+            <input className={adminInputClass} value={skillForm.proficiency} onChange={(e) => setSkillForm((f) => ({ ...f, proficiency: e.target.value }))} />
           </div>
           <div>
             <label className={adminLabelClass}>Sort Order</label>
