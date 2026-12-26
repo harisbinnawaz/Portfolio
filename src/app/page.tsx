@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { Suspense } from "react";
 import { Navigation } from "@/components/Navigation/Navigation";
 import { Hero } from "@/components/Hero/Hero";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline/ExperienceTimeline";
@@ -14,16 +16,18 @@ import {
   getTechArsenal,
 } from "@/lib/data/fetch";
 
-export default async function HomePage() {
+async function getSections(
+  profileRequest: ReturnType<typeof getProfile>,
+  projects: ReturnType<typeof getProjects>,
+) {
   const [experience, mechanics, achievements, arsenal, profile] =
     await Promise.all([
       getExperience(),
-      getProjects(),
+      projects,
       getAchievements(),
       getTechArsenal(),
-      getProfile(),
+      profileRequest,
     ]);
-
   const showEducation = !!(
     profile.degree ||
     profile.university ||
@@ -36,10 +40,82 @@ export default async function HomePage() {
     Object.keys(arsenal).length ? "#arsenal" : "",
     "#contact",
   ];
+  return {
+    experience,
+    mechanics,
+    achievements,
+    arsenal,
+    profile,
+    showEducation,
+    visible,
+  };
+}
+
+type Sections = Awaited<ReturnType<typeof getSections>>;
+
+export default async function HomePage({ searchParams }: PageProps<"/">) {
+  const profileRequest = getProfile();
+  const projects = getProjects();
+  const sections = getSections(profileRequest, projects);
+  const profile = await profileRequest;
+
+  // Streaming needs a small inline script to reveal completed sections.
+  if ((await searchParams).view === "full") {
+    const data = await sections;
+    return (
+      <main className="min-h-screen bg-charcoal-950">
+        <Navigation profile={profile} visible={data.visible} />
+        <Hero profile={profile} hasProjects={data.mechanics.length > 0} />
+        <HomeSections data={data} />
+      </main>
+    );
+  }
+
   return (
     <main className="min-h-screen bg-charcoal-950">
-      <Navigation profile={profile} visible={visible} />
-      <Hero profile={profile} hasProjects={!!mechanics.length} />
+      <Suspense fallback={null}>
+        <HomeNavigation sections={sections} />
+      </Suspense>
+      <noscript>
+        <Link
+          prefetch={false}
+          className="block px-6 pt-6 text-luxury-gold underline"
+          href="/?view=full"
+        >
+          View complete portfolio without JavaScript
+        </Link>
+      </noscript>
+      <Hero
+        profile={profile}
+        hasProjects={projects.then((items) => items.length > 0)}
+      />
+      <Suspense fallback={null}>
+        <StreamSections sections={sections} />
+      </Suspense>
+    </main>
+  );
+}
+
+async function HomeNavigation({ sections }: { sections: Promise<Sections> }) {
+  const { profile, visible } = await sections;
+  return <Navigation profile={profile} visible={visible} />;
+}
+
+async function StreamSections({ sections }: { sections: Promise<Sections> }) {
+  return <HomeSections data={await sections} />;
+}
+
+function HomeSections({ data }: { data: Sections }) {
+  const {
+    experience,
+    mechanics,
+    achievements,
+    arsenal,
+    profile,
+    showEducation,
+  } = data;
+  return (
+    <>
       <SectionDivider />
       <section className="px-6 py-section-sm md:py-20 md:px-16 lg:px-24">
         <ExperienceTimeline title={profile.work_heading} items={experience} />
@@ -81,6 +157,6 @@ export default async function HomePage() {
       )}
       <SectionDivider />
       <Footer profile={profile} />
-    </main>
+    </>
   );
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { MotionSafe } from "@/components/providers/MotionSafe";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { getSiteSettings, resolveSiteSettings } from "@/lib/data/fetch";
 import { themeStyleObject } from "@/lib/theme/defaults";
@@ -35,7 +34,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en" className="dark" style={themeStyle}>
       <body className="font-sans antialiased">
         <ThemeProvider initialSettings={row}>
-          <MotionSafe>{children}</MotionSafe>
+          {children}
         </ThemeProvider>
       </body>
     </html>

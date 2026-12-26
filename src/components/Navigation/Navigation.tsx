@@ -3,9 +3,7 @@
 import type { PortfolioProfile } from "@/lib/data/profile";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { useReducedMotion } from "@/lib/motion";
 
 const NAV_LINKS = [
   { label: "Experience", href: "#work" },
@@ -24,7 +22,6 @@ export function Navigation({
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -121,45 +118,37 @@ export function Navigation({
         </button>
       </div>
 
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={reducedMotion ? undefined : { opacity: 0, height: 0 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden border-t border-charcoal-600/30 bg-charcoal-950/95 lg:hidden"
-          >
-            <ul className="flex flex-col gap-1 px-6 py-6">
-              {NAV_LINKS.filter((link) => visible.includes(link.href)).map(
-                (link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      className="block py-3 font-sans text-base text-luxury-warm/80 transition-colors hover:text-luxury-ivory"
-                      onClick={() => setMobileOpen(false)}
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ),
-              )}
-              {profile.resume_url && (
-                <li className="pt-4">
+      {mobileOpen && (
+        <div className="overflow-hidden border-t border-charcoal-600/30 bg-charcoal-950/95 lg:hidden">
+          <ul className="flex flex-col gap-1 px-6 py-6">
+            {NAV_LINKS.filter((link) => visible.includes(link.href)).map(
+              (link) => (
+                <li key={link.href}>
                   <a
-                    href={profile.resume_url}
-                    download
-                    className="inline-block border border-luxury-gold/50 px-5 py-2.5 text-sm tracking-wide text-luxury-gold transition-colors hover:bg-luxury-gold hover:text-charcoal-950"
+                    href={link.href}
+                    className="block py-3 font-sans text-base text-luxury-warm/80 transition-colors hover:text-luxury-ivory"
                     onClick={() => setMobileOpen(false)}
                   >
-                    Download CV
+                    {link.label}
                   </a>
                 </li>
-              )}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              ),
+            )}
+            {profile.resume_url && (
+              <li className="pt-4">
+                <a
+                  href={profile.resume_url}
+                  download
+                  className="inline-block border border-luxury-gold/50 px-5 py-2.5 text-sm tracking-wide text-luxury-gold transition-colors hover:bg-luxury-gold hover:text-charcoal-950"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  Download CV
+                </a>
+              </li>
+            )}
+          </ul>
+        </div>
+      )}
     </nav>
   );
 }

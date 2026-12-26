@@ -1,5 +1,6 @@
 import { defaultProfile, type PortfolioProfile } from "./profile";
-import { createClient } from "@/lib/supabase/server";
+import { cache } from "react";
+import { createClient } from "@supabase/supabase-js";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { DEFAULT_SITE_SETTINGS } from "@/lib/theme/defaults";
 import {
@@ -10,23 +11,43 @@ import {
 import type { DbSiteSettings } from "@/types/database";
 import type { AchievementItem, ExperienceItem } from "@/types";
 
-export async function getSiteSettings(): Promise<DbSiteSettings | null> {
-  if (!isSupabaseConfigured()) return null;
+// Share only anonymous public reads. Project visibility and media stay uncached.
+const publicContent = cache(() =>
+  createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+        detectSessionInUrl: false,
+      },
+      global: {
+        fetch: (url, init) => fetch(url, { ...init, next: { revalidate: 60 } }),
+      },
+    },
+  ),
+);
 
-  const supabase = await createClient();
-  const { data } = await supabase
-    .from("site_settings")
-    .select("*")
-    .limit(1)
-    .maybeSingle();
+export const getSiteSettings = cache(
+  async (): Promise<DbSiteSettings | null> => {
+    if (!isSupabaseConfigured()) return null;
 
-  return data;
-}
+    const supabase = publicContent();
+    const { data } = await supabase
+      .from("site_settings")
+      .select("*")
+      .limit(1)
+      .maybeSingle();
+
+    return data;
+  },
+);
 
 export async function getExperience(): Promise<ExperienceItem[]> {
   if (!isSupabaseConfigured()) return [];
 
-  const supabase = await createClient();
+  const supabase = publicContent();
   const { data } = await supabase
     .from("experience")
     .select("*")
@@ -39,7 +60,7 @@ export async function getExperience(): Promise<ExperienceItem[]> {
 export async function getAchievements(): Promise<AchievementItem[]> {
   if (!isSupabaseConfigured()) return [];
 
-  const supabase = await createClient();
+  const supabase = publicContent();
   const { data } = await supabase
     .from("achievements")
     .select("*")
@@ -54,7 +75,7 @@ export async function getTechArsenal(): Promise<
 > {
   if (!isSupabaseConfigured()) return {};
 
-  const supabase = await createClient();
+  const supabase = publicContent();
 
   const [{ data: categories }, { data: skills }] = await Promise.all([
     supabase
@@ -97,7 +118,7 @@ export function resolveSiteSettings(
 
 export async function getProfile(): Promise<PortfolioProfile> {
   if (!isSupabaseConfigured()) return defaultProfile;
-  const supabase = await createClient();
+  const supabase = publicContent();
   const { data } = await supabase
     .from("portfolio_profile")
     .select("*")
