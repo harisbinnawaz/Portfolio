@@ -28,9 +28,15 @@ export function Footer({ profile: p }: { profile: PortfolioProfile }) {
               key={l.href}
               href={l.href}
               rel="noreferrer"
-              className="inline-flex max-w-full items-center gap-3 border border-luxury-gold/60 px-5 py-3 text-luxury-gold [overflow-wrap:anywhere] hover:bg-luxury-gold hover:text-charcoal-950"
+              className={`inline-flex max-w-full items-center border border-luxury-gold/60 py-3 text-luxury-gold [overflow-wrap:anywhere] hover:bg-luxury-gold hover:text-charcoal-950 ${l.email ? "gap-2 px-3 text-[13px] sm:gap-3 sm:px-5 sm:text-base" : "gap-3 px-5"}`}
             >
-              {l.email ? <Mail size={18} aria-hidden /> : null}
+              {l.email ? (
+                <Mail
+                  size={18}
+                  className="hidden min-[380px]:block"
+                  aria-hidden
+                />
+              ) : null}
               {l.label}
               {!l.email && <ArrowUpRight size={18} aria-hidden />}
             </a>

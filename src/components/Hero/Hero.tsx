@@ -50,7 +50,7 @@ export function Hero({
         aria-hidden
       />
 
-      <div className="relative z-10 flex flex-col-reverse items-start gap-8 md:flex-row md:items-center md:justify-between">
+      <div className="relative z-10 flex flex-col-reverse items-start gap-6 md:gap-10 md:flex-row md:items-center md:justify-between">
         <motion.div
           className="min-w-0 max-w-6xl"
           variants={staggerContainer}
@@ -66,7 +66,7 @@ export function Hero({
 
           <motion.h1
             variants={fadeUpVariant}
-            className="font-serif text-[clamp(2.5rem,7.4vw,6.75rem)] leading-[1.05] text-luxury-ivory"
+            className={`font-serif leading-[1.05] text-luxury-ivory ${profile.portrait_url ? "text-[clamp(2.25rem,6.15vw,6rem)]" : "text-[clamp(2.5rem,7.4vw,6.75rem)]"}`}
           >
             {profile.display_name || "Engineering Portfolio"}
           </motion.h1>
@@ -85,11 +85,11 @@ export function Hero({
 
           <motion.div
             variants={fadeUpVariant}
-            className="mt-6 md:mt-10 flex flex-wrap gap-4"
+            className="mt-6 flex flex-wrap gap-3 md:mt-10"
           >
             <a
               href={hasProjects ? "#mechanics" : "#work"}
-              className="bg-luxury-gold px-7 py-3 font-sans text-sm font-medium tracking-wide text-charcoal-950 transition-colors duration-300 hover:bg-luxury-warm"
+              className="bg-luxury-gold px-5 py-3 lg:px-7 font-sans text-sm font-medium tracking-wide text-charcoal-950 transition-colors duration-300 hover:bg-luxury-warm"
             >
               {hasProjects ? "View Projects" : "View Experience"}
             </a>
@@ -97,14 +97,14 @@ export function Hero({
               <a
                 href={profile.resume_url}
                 download
-                className="border border-luxury-warm/30 px-7 py-3 font-sans text-sm font-light tracking-wide text-luxury-warm/70 transition-all duration-300 hover:border-luxury-warm hover:text-luxury-warm"
+                className="border border-luxury-warm/30 px-5 py-3 lg:px-7 font-sans text-sm font-light tracking-wide text-luxury-warm/70 transition-all duration-300 hover:border-luxury-warm hover:text-luxury-warm"
               >
                 Download CV
               </a>
             )}
             {profile.linkedin_url && (
               <a
-                className="px-4 py-3 text-sm text-luxury-gold hover:underline"
+                className="py-3 text-sm text-luxury-gold hover:underline sm:px-4"
                 href={profile.linkedin_url}
                 rel="noreferrer"
               >
@@ -116,9 +116,10 @@ export function Hero({
         {profile.portrait_url && (
           <Image
             unoptimized
-            width={600}
-            height={750}
-            className="aspect-[4/5] w-32 shrink-0 border border-luxury-gold/40 object-cover md:w-[28%] md:max-w-sm"
+            width={1024}
+            height={1536}
+            loading="eager"
+            className="h-auto w-32 shrink-0 object-contain ring-1 ring-luxury-gold/40 sm:w-40 md:w-[28%] md:max-w-sm"
             alt={profile.display_name}
             src={profile.portrait_url}
           />
