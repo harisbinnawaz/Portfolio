@@ -26,9 +26,18 @@ create policy "Manage projects" on public.mechanics_videos for all to authentica
  using(public.portfolio_admin()) with check(public.portfolio_admin());
 create policy "Protect drafts" on public.mechanics_videos as restrictive for select
  using(published or public.portfolio_admin());
-revoke all on public.mechanics_videos from anon,authenticated;
-grant select on public.mechanics_videos to anon,authenticated;
-grant insert,update,delete on public.mechanics_videos to authenticated;
+-- Row-level policies do not govern TRUNCATE, TRIGGER or REFERENCES.
+-- Keep the singleton profile update-only and anonymous access read-only.
+revoke all privileges on public.experience, public.mechanics_videos,
+ public.technical_skills, public.technical_categories, public.achievements,
+ public.portfolio_profile, public.site_settings from anon, authenticated;
+grant select on public.experience, public.mechanics_videos,
+ public.technical_skills, public.technical_categories, public.achievements,
+ public.portfolio_profile, public.site_settings to anon, authenticated;
+grant insert, update, delete on public.experience, public.mechanics_videos,
+ public.technical_skills, public.technical_categories, public.achievements,
+ public.site_settings to authenticated;
+grant update on public.portfolio_profile to authenticated;
 
 -- Restrictive policies also cover existing permissive authenticated policies.
 do $$

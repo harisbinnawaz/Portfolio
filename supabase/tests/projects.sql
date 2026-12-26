@@ -1,5 +1,16 @@
 -- Run in a disposable test database after 003, as the local database owner.
 begin;
+do $$
+declare t text;
+begin
+ foreach t in array array['experience','mechanics_videos','technical_skills',
+ 'technical_categories','achievements','portfolio_profile','site_settings'] loop
+  if has_table_privilege('anon','public.'||t,'INSERT,UPDATE,DELETE,TRUNCATE,TRIGGER,REFERENCES')
+     or has_table_privilege('authenticated','public.'||t,'TRUNCATE,TRIGGER,REFERENCES') then
+   raise exception 'Excess privileges on %',t;
+  end if;
+ end loop;
+end $$;
 -- Verify restrictive guards even when older bucket policies allow access.
 create policy qa_broad_read on storage.objects for select using(true);
 create policy qa_old_writes on storage.objects for all to authenticated using(true) with check(true);

@@ -14,9 +14,15 @@ select count(*) as assigned_admins from auth.users
 select n.nspname,c.relname,c.relrowsecurity,c.relforcerowsecurity
  from pg_class c join pg_namespace n on n.oid=c.relnamespace
  where n.nspname in ('public','storage') and c.relkind='r';
-select table_schema,table_name,grantee,privilege_type
- from information_schema.role_table_grants where grantee in ('anon','authenticated')
- and table_schema in ('public','storage') order by 1,2,3,4;
+-- Query effective privileges even when the inspection role is not the grantor.
+select n.nspname as schema_name, c.relname, r.rolname,
+ array(select priv from unnest(array['SELECT','INSERT','UPDATE','DELETE',
+ 'TRUNCATE','TRIGGER','REFERENCES']) as priv
+ where has_table_privilege(r.oid,c.oid,priv)) as rights
+ from pg_class c join pg_namespace n on c.relnamespace=n.oid
+ cross join pg_roles r
+ where (n.nspname='public' or (n.nspname='storage' and c.relname in ('objects','buckets')))
+ and c.relkind='r' and r.rolname in ('anon','authenticated') order by 1,2,3;
 select to_regprocedure('public.portfolio_admin()') as existing_admin_function;
 select (select count(*) from public.portfolio_profile) profiles,
  (select count(*) from public.experience) experience_rows,
