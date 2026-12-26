@@ -13,7 +13,8 @@ alter table public.mechanics_videos
  alter column video_url set default '',
  alter column description set default '',
  alter column category set default '';
-update public.mechanics_videos set slug='project-'||id, published=true;
+-- Legacy items require editorial review before becoming public.
+update public.mechanics_videos set slug='project-'||id;
 alter table public.mechanics_videos alter column slug set not null,
  add constraint project_slug unique(slug),
  add constraint valid_slug check(slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and length(slug)<=100);
@@ -44,7 +45,10 @@ insert into storage.buckets(id,name,public,allowed_mime_types)
  values('project-media','project-media',false,array['image/jpeg','image/png','image/webp','video/mp4','application/pdf']);
 create policy project_upload on storage.objects for insert to authenticated
  with check(bucket_id='project-media' and public.portfolio_admin());
-create policy project_read on storage.objects for select using(bucket_id='project-media' and
+-- A restrictive policy prevents an older broad read policy from exposing drafts.
+create policy project_read on storage.objects for select using(bucket_id='project-media');
+create policy protect_project_files on storage.objects as restrictive for select
+ using(bucket_id <> 'project-media' or
  (public.portfolio_admin() or exists(select 1 from public.mechanics_videos p where p.published
  and p.details->'media' @> jsonb_build_array(jsonb_build_object('path',storage.objects.name)))));
 -- All new objects use immutable random names. No client-side overwrite/delete.
@@ -55,4 +59,8 @@ begin
  execute 'create policy cms_update on storage.objects as restrictive for update using ('||guard||') with check ('||guard||')';
  execute 'create policy cms_delete on storage.objects as restrictive for delete using ('||guard||')';
 end $$;
+create policy project_immutable_update on storage.objects as restrictive for update
+ using(bucket_id <> 'project-media') with check(bucket_id <> 'project-media');
+create policy project_immutable_delete on storage.objects as restrictive for delete
+ using(bucket_id <> 'project-media');
 commit;

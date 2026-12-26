@@ -1,61 +1,49 @@
-"use client";
-
 import type { PortfolioProfile } from "@/lib/data/profile";
-
-export function Footer({ profile }: { profile: PortfolioProfile }) {
-  const year = new Date().getFullYear();
+import { ArrowUpRight, Mail } from "lucide-react";
+export function Footer({ profile: p }: { profile: PortfolioProfile }) {
   const links = [
-    { label: "GitHub", href: profile.github_url },
-    { label: "LinkedIn", href: profile.linkedin_url },
-  ].filter(link => link.href);
-
+    {
+      label: p.contact_email,
+      href: p.contact_email ? "mailto:" + p.contact_email : "",
+      email: true,
+    },
+    { label: "LinkedIn", href: p.linkedin_url },
+    { label: "GitHub", href: p.github_url },
+  ].filter((l) => l.href);
   return (
-    <footer id="contact" className="px-6 pb-8 pt-section md:px-16 lg:px-24">
-      <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+    <footer
+      id="contact"
+      className="bg-charcoal-900 px-6 pt-14 pb-8 md:px-16 lg:px-24"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-7">
         <div>
-          <h2 className="font-serif text-2xl text-luxury-ivory">{profile.display_name}</h2>
-          <p className="mt-2 font-sans text-sm text-luxury-silver">
-            {profile.role}
-          </p>
-          <p className="mt-4 font-sans text-sm font-light text-luxury-warm/70">
-            {profile.degree}
-          </p>
-          <p className="font-sans text-sm font-light text-luxury-warm/70">
-            {profile.university}
-          </p>
-          <p className="mt-2 font-mono text-xs text-luxury-silver">{profile.cgpa && `CGPA: ${profile.cgpa}`}</p>
-
-          <ul className="mt-8 space-y-3">
-            {links.map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center gap-3 text-luxury-warm/80 transition-colors hover:text-luxury-gold"
-                >
-                  <span className="font-mono text-xs uppercase tracking-widest text-luxury-gold">
-                    {link.label}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <h2 className="font-serif text-display-lg text-luxury-ivory">
+            {p.contact_heading || "Contact"}
+          </h2>
+          <p className="mt-3 text-luxury-silver">{p.display_name}</p>
         </div>
-
-        {profile.contact_email && (
-          <a className="break-all self-start text-luxury-gold underline" href={`mailto:${profile.contact_email}`}>
-            Email {profile.contact_email}
-          </a>
-        )}
+        <div className="flex min-w-0 flex-wrap gap-4">
+          {links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              rel="noreferrer"
+              className="inline-flex max-w-full items-center gap-3 border border-luxury-gold/60 px-5 py-3 text-luxury-gold [overflow-wrap:anywhere] hover:bg-luxury-gold hover:text-charcoal-950"
+            >
+              {l.email ? <Mail size={18} aria-hidden /> : null}
+              {l.label}
+              {!l.email && <ArrowUpRight size={18} aria-hidden />}
+            </a>
+          ))}
+        </div>
       </div>
-
-      <div className="divider my-10" />
-
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="font-mono text-xs text-luxury-silver">
-          © {year} {profile.display_name}. All rights reserved.
+      <div className="mt-12 flex justify-between border-t border-charcoal-600 pt-6 text-sm text-luxury-silver">
+        <p>
+          © {new Date().getFullYear()} {p.display_name}
         </p>
+        <a href="#" className="hover:text-luxury-gold">
+          Back to top ↑
+        </a>
       </div>
     </footer>
   );

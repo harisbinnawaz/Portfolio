@@ -30,8 +30,27 @@ export function ProjectGallery({
         {items.map((p) => {
           const cover = p.details.media?.find((m) => m.kind === "Cover");
           const src = cover ? assetUrl(cover) : p.thumbnail_url;
+          const previews =
+            p.details.media
+              ?.filter((m) => m.kind === "Screenshot")
+              .slice(0, 3) ?? [];
           const body = (
             <>
+              {!src && previews.length === 3 && (
+                <div className="grid aspect-video grid-cols-3 grid-rows-1 gap-2 overflow-hidden bg-black p-3">
+                  {previews.map((m) => (
+                    <Image
+                      key={m.path}
+                      width={260}
+                      height={520}
+                      unoptimized
+                      src={assetUrl(m)}
+                      alt={m.alt || m.caption || p.title}
+                      className="h-full min-h-0 w-full object-contain"
+                    />
+                  ))}
+                </div>
+              )}
               {src && (
                 <Image
                   width={960}
@@ -47,21 +66,25 @@ export function ProjectGallery({
                   <span>{p.category}</span>
                   <span>{duration(p.details)}</span>
                 </div>
-                <h3 className="flex items-start justify-between gap-3 font-serif text-3xl text-luxury-ivory lg:text-4xl">
+                <h3 className="font-serif text-3xl text-luxury-ivory lg:text-4xl">
                   {p.title}
-                  {p.slug && (
-                    <ArrowUpRight
-                      aria-hidden
-                      className="shrink-0 text-luxury-gold transition-transform group-hover:translate-x-1"
-                    />
-                  )}
                 </h3>
                 {p.description && (
                   <p className="mb-auto leading-7 text-luxury-warm/80">
                     {p.description}
                   </p>
                 )}
+                {p.details.highlight && (
+                  <p className="border-l-2 border-luxury-gold pl-4 leading-relaxed text-luxury-ivory">
+                    {p.details.highlight}
+                  </p>
+                )}
                 <Stack items={p.tech_stack} />
+                {p.slug && (
+                  <span className="mt-3 inline-flex w-fit items-center gap-4 border border-luxury-gold/60 px-5 py-3 text-sm font-medium text-luxury-gold transition-colors group-hover:bg-luxury-gold group-hover:text-charcoal-950">
+                    View Case Study <ArrowUpRight size={17} aria-hidden />
+                  </span>
+                )}
               </div>
             </>
           );

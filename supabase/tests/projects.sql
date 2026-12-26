@@ -1,5 +1,10 @@
 -- Run in a disposable test database after 003, as the local database owner.
 begin;
+-- Verify restrictive guards even when older bucket policies allow access.
+create policy qa_broad_read on storage.objects for select using(true);
+create policy qa_old_writes on storage.objects for all to authenticated using(true) with check(true);
+grant select,insert,update,delete on storage.objects to authenticated;
+grant select on storage.objects to anon;
 insert into public.mechanics_videos(title,slug,details)
 values ('Privacy test','draft-qa','{"media":[{"path":"qa.png"}]}');
 insert into storage.objects(bucket_id,name) values ('project-media','qa.png');
@@ -12,6 +17,11 @@ reset role;
 set local role authenticated;
 do $$ begin
  if exists(select from public.mechanics_videos where slug='draft-qa') then raise exception 'Non-admin draft read'; end if;
+ if exists(select from storage.objects where name='qa.png') then raise exception 'Non-admin draft file'; end if;
+ begin
+ insert into storage.objects(bucket_id,name) values('project-media','forbidden.png');
+ raise exception 'Non-admin upload';
+ exception when insufficient_privilege then null; end;
  begin
  insert into public.mechanics_videos(title,slug) values ('Not allowed','not-allowed');
  raise exception 'Non-admin write';
@@ -19,6 +29,11 @@ do $$ begin
 end $$;
 select set_config('request.jwt.claims','{"app_metadata":{"portfolio_admin":true}}',true);
 do $$ begin
+ insert into storage.objects(bucket_id,name) values('project-media','new.png');
+ update storage.objects set name='changed.png' where name='new.png';
+ if found then raise exception 'Overwrote immutable file';end if;
+ delete from storage.objects where name='new.png';
+ if found then raise exception 'Deleted immutable file';end if;
  update public.mechanics_videos set published=true where slug='draft-qa';
  if not found then raise exception 'Admin publish failed'; end if;
 end $$;

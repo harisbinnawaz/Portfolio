@@ -24,10 +24,15 @@ export default async function HomePage() {
       getProfile(),
     ]);
 
+  const showEducation = !!(
+    profile.degree ||
+    profile.university ||
+    achievements.length
+  );
   const visible = [
     "#work",
     mechanics.length ? "#mechanics" : "",
-    achievements.length ? "#recognition" : "",
+    showEducation ? "#recognition" : "",
     Object.keys(arsenal).length ? "#arsenal" : "",
     "#contact",
   ];
@@ -51,17 +56,6 @@ export default async function HomePage() {
           </section>
         </>
       )}
-      {achievements.length > 0 && (
-        <>
-          <SectionDivider />
-          <section className="px-6 py-section-sm md:py-20 md:px-16 lg:px-24">
-            <AchievementsBento
-              title={profile.achievements_heading}
-              items={achievements}
-            />
-          </section>
-        </>
-      )}
       {Object.keys(arsenal).length > 0 && (
         <>
           <SectionDivider />
@@ -70,6 +64,14 @@ export default async function HomePage() {
               title={profile.skills_heading}
               arsenal={arsenal}
             />
+          </section>
+        </>
+      )}
+      {showEducation && (
+        <>
+          <SectionDivider />
+          <section className="px-6 py-section-sm md:py-20 md:px-16 lg:px-24">
+            <AchievementsBento profile={profile} items={achievements} />
           </section>
         </>
       )}

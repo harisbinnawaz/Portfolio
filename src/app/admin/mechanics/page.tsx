@@ -7,6 +7,7 @@ import {
   adminButtonGhostClass as ghost,
 } from "@/components/admin/admin-styles";
 import {
+  validComparison,
   type Project,
   type Details,
   type Asset,
@@ -44,6 +45,7 @@ const types: Record<string, string> = {
 const kinds: Asset["kind"][] = [
   "Cover",
   "Screenshot",
+  "Achievement photo",
   "MP4",
   "Certificate",
   "Document",
@@ -139,6 +141,10 @@ export default function Projects() {
         throw new Error("Enter a title and a valid lowercase URL slug.");
       if (d.start && d.end && d.start > d.end && !d.ongoing)
         throw new Error("End month precedes start month.");
+      if (publish && d.comparisons?.some((c) => !validComparison(c)))
+        throw new Error(
+          "Each comparison needs labels and a match count between zero and the positive total.",
+        );
       const resources = links.filter((l) => l.url.trim());
       for (const link of resources)
         if (publish && !(await publicLink(link.url)))
@@ -319,6 +325,14 @@ export default function Projects() {
               Featured
             </label>
           </div>
+          <label className="block">
+            Project card highlight
+            <textarea
+              className={input}
+              value={d.highlight ?? ""}
+              onChange={(e) => details({ highlight: e.target.value })}
+            />
+          </label>
           <details className={block}>
             <summary className="cursor-pointer font-serif text-2xl">
               Case study
@@ -334,6 +348,74 @@ export default function Projects() {
                 />
               </label>
             ))}
+            <label className="mt-4 block">
+              Key finding or caution
+              <textarea
+                className={input}
+                value={d.caution ?? ""}
+                onChange={(e) => details({ caution: e.target.value })}
+              />
+            </label>
+            <p className="my-4">
+              Group results by giving them the same metric name. Use one row per
+              platform.
+            </p>
+            {d.comparisons?.map((c, i) => (
+              <div key={i} className="my-3 grid gap-3 sm:grid-cols-2">
+                {(["metric", "series", "matches", "total"] as const).map(
+                  (k) => (
+                    <label className="capitalize" key={k}>
+                      {k}
+                      <input
+                        className={input}
+                        type={typeof c[k] === "number" ? "number" : "text"}
+                        value={c[k]}
+                        onChange={(e) =>
+                          details({
+                            comparisons: d.comparisons?.map((x) =>
+                              x === c
+                                ? {
+                                    ...x,
+                                    [k]:
+                                      typeof c[k] === "number"
+                                        ? Number(e.target.value)
+                                        : e.target.value,
+                                  }
+                                : x,
+                            ),
+                          })
+                        }
+                      />
+                    </label>
+                  ),
+                )}
+                <button
+                  type="button"
+                  className={ghost}
+                  onClick={() =>
+                    details({
+                      comparisons: d.comparisons?.filter((x) => x !== c),
+                    })
+                  }
+                >
+                  Remove result
+                </button>
+              </div>
+            ))}
+            <button
+              className={ghost}
+              type="button"
+              onClick={() =>
+                details({
+                  comparisons: [
+                    ...(d.comparisons ?? []),
+                    { metric: "", series: "", matches: 0, total: 0 },
+                  ],
+                })
+              }
+            >
+              Add result
+            </button>
             {challenges.map((c, i) => (
               <div key={i} className="my-4">
                 {(["challenge", "solution"] as const).map((k) => (

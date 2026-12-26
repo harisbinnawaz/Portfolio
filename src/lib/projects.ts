@@ -19,14 +19,40 @@ export const facts = {
   team: "Individual or team",
 };
 export type Asset = {
-  kind: "Cover" | "Screenshot" | "MP4" | "Certificate" | "Document";
+  kind:
+    | "Cover"
+    | "Achievement photo"
+    | "Screenshot"
+    | "MP4"
+    | "Certificate"
+    | "Document";
   path: string;
   alt: string;
   caption: string;
 };
+export type Comparison = {
+  metric: string;
+  series: string;
+  matches: number;
+  total: number;
+};
+export function validComparison(c: Comparison) {
+  return (
+    !!c.metric.trim() &&
+    !!c.series.trim() &&
+    Number.isSafeInteger(c.total) &&
+    c.total > 0 &&
+    Number.isSafeInteger(c.matches) &&
+    c.matches >= 0 &&
+    c.matches <= c.total
+  );
+}
 export type Details = Partial<
   Record<keyof typeof sections | keyof typeof facts, string>
 > & {
+  highlight?: string;
+  caution?: string;
+  comparisons?: Comparison[];
   ongoing?: boolean;
   challenges?: { challenge: string; solution: string }[];
   media?: Asset[];

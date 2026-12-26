@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import type { PortfolioProfile } from "@/lib/data/profile";
 
 import { motion } from "framer-motion";
@@ -24,7 +25,7 @@ export function Hero({
 
   return (
     <section
-      className="relative flex min-h-screen flex-col justify-center overflow-hidden px-6 pb-16 pt-24 md:px-16 lg:px-24"
+      className="relative flex min-h-[85svh] flex-col justify-center overflow-hidden px-6 pb-16 pt-24 md:px-16 lg:px-24"
       aria-label="Introduction"
     >
       <div
@@ -49,58 +50,80 @@ export function Hero({
         aria-hidden
       />
 
-      <motion.div
-        className="relative z-10 max-w-4xl"
-        variants={staggerContainer}
-        initial={reducedMotion ? false : "hidden"}
-        animate="visible"
-      >
-        <motion.p
-          variants={fadeUpVariant}
-          className="mb-4 md:mb-6 font-mono text-xs uppercase tracking-[0.3em] text-luxury-gold"
-        >
-          {profile.role}
-        </motion.p>
-
-        <motion.h1
-          variants={fadeUpVariant}
-          className="font-serif text-[clamp(2.5rem,12vw,3.5rem)] md:text-display-2xl leading-[1.05] text-luxury-ivory"
-        >
-          {profile.display_name || "Engineering Portfolio"}
-        </motion.h1>
-
+      <div className="relative z-10 flex flex-col-reverse items-start gap-8 md:flex-row md:items-center md:justify-between">
         <motion.div
-          variants={fadeUpVariant}
-          className="my-5 md:my-8 h-px w-16 bg-luxury-gold/50"
-        />
-
-        <motion.p
-          variants={fadeUpVariant}
-          className="max-w-2xl whitespace-pre-line font-sans text-base sm:text-lg font-light leading-relaxed text-luxury-silver md:text-xl"
+          className="min-w-0 max-w-6xl"
+          variants={staggerContainer}
+          initial={reducedMotion ? false : "hidden"}
+          animate="visible"
         >
-          {profile.intro}
-        </motion.p>
-
-        <motion.div
-          variants={fadeUpVariant}
-          className="mt-6 md:mt-10 flex flex-wrap gap-4"
-        >
-          <a
-            href={hasProjects ? "#mechanics" : "#work"}
-            className="bg-luxury-gold px-7 py-3 font-sans text-sm font-medium tracking-wide text-charcoal-950 transition-colors duration-300 hover:bg-luxury-warm"
+          <motion.p
+            variants={fadeUpVariant}
+            className="mb-4 md:mb-6 font-mono text-xs uppercase tracking-[0.3em] text-luxury-gold"
           >
-            {hasProjects ? "View projects" : "View experience"}
-          </a>
-          {profile.resume_url && (
+            {profile.role}
+          </motion.p>
+
+          <motion.h1
+            variants={fadeUpVariant}
+            className="font-serif text-[clamp(2.5rem,7.4vw,6.75rem)] leading-[1.05] text-luxury-ivory"
+          >
+            {profile.display_name || "Engineering Portfolio"}
+          </motion.h1>
+
+          <motion.div
+            variants={fadeUpVariant}
+            className="my-5 md:my-8 h-px w-16 bg-luxury-gold/50"
+          />
+
+          <motion.p
+            variants={fadeUpVariant}
+            className="max-w-3xl whitespace-pre-line font-sans text-base sm:text-lg font-light leading-relaxed text-luxury-silver md:text-xl"
+          >
+            {profile.intro}
+          </motion.p>
+
+          <motion.div
+            variants={fadeUpVariant}
+            className="mt-6 md:mt-10 flex flex-wrap gap-4"
+          >
             <a
-              href={profile.resume_url}
-              className="border border-luxury-warm/30 px-7 py-3 font-sans text-sm font-light tracking-wide text-luxury-warm/70 transition-all duration-300 hover:border-luxury-warm hover:text-luxury-warm"
+              href={hasProjects ? "#mechanics" : "#work"}
+              className="bg-luxury-gold px-7 py-3 font-sans text-sm font-medium tracking-wide text-charcoal-950 transition-colors duration-300 hover:bg-luxury-warm"
             >
-              View résumé
+              {hasProjects ? "View Projects" : "View Experience"}
             </a>
-          )}
+            {profile.resume_url && (
+              <a
+                href={profile.resume_url}
+                download
+                className="border border-luxury-warm/30 px-7 py-3 font-sans text-sm font-light tracking-wide text-luxury-warm/70 transition-all duration-300 hover:border-luxury-warm hover:text-luxury-warm"
+              >
+                Download CV
+              </a>
+            )}
+            {profile.linkedin_url && (
+              <a
+                className="px-4 py-3 text-sm text-luxury-gold hover:underline"
+                href={profile.linkedin_url}
+                rel="noreferrer"
+              >
+                LinkedIn ↗
+              </a>
+            )}
+          </motion.div>
         </motion.div>
-      </motion.div>
+        {profile.portrait_url && (
+          <Image
+            unoptimized
+            width={600}
+            height={750}
+            className="aspect-[4/5] w-32 shrink-0 border border-luxury-gold/40 object-cover md:w-[28%] md:max-w-sm"
+            alt={profile.display_name}
+            src={profile.portrait_url}
+          />
+        )}
+      </div>
 
       <motion.div
         className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2"

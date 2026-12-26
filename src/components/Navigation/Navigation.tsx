@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { label: "Experience", href: "#work" },
   { label: "Projects", href: "#mechanics" },
   { label: "Skills", href: "#arsenal" },
-  { label: "Achievements", href: "#recognition" },
+  { label: "Education & Awards", href: "#recognition" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
@@ -67,7 +67,7 @@ export function Navigation({
           {profile.initials || profile.display_name || "Home"}
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-8 lg:flex">
           {NAV_LINKS.filter((link) => visible.includes(link.href)).map(
             (link) => (
               <li key={link.href}>
@@ -84,9 +84,10 @@ export function Navigation({
             <li>
               <a
                 href={profile.resume_url}
+                download
                 className="border border-luxury-gold/50 px-4 py-2 text-sm tracking-wide text-luxury-gold transition-colors duration-300 hover:bg-luxury-gold hover:text-charcoal-950"
               >
-                Resume
+                Download CV
               </a>
             </li>
           )}
@@ -94,7 +95,7 @@ export function Navigation({
 
         <button
           type="button"
-          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
+          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
           onClick={() => setMobileOpen((open) => !open)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -127,7 +128,7 @@ export function Navigation({
             animate={{ opacity: 1, height: "auto" }}
             exit={reducedMotion ? undefined : { opacity: 0, height: 0 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden border-t border-charcoal-600/30 bg-charcoal-950/95 md:hidden"
+            className="overflow-hidden border-t border-charcoal-600/30 bg-charcoal-950/95 lg:hidden"
           >
             <ul className="flex flex-col gap-1 px-6 py-6">
               {NAV_LINKS.filter((link) => visible.includes(link.href)).map(
@@ -147,10 +148,11 @@ export function Navigation({
                 <li className="pt-4">
                   <a
                     href={profile.resume_url}
+                    download
                     className="inline-block border border-luxury-gold/50 px-5 py-2.5 text-sm tracking-wide text-luxury-gold transition-colors hover:bg-luxury-gold hover:text-charcoal-950"
                     onClick={() => setMobileOpen(false)}
                   >
-                    Resume
+                    Download CV
                   </a>
                 </li>
               )}
