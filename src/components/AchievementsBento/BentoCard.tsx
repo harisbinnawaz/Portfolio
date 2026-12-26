@@ -1,5 +1,6 @@
 "use client";
 
+import { certificateUrl } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 import type { AchievementItem } from "@/types";
 
@@ -94,12 +95,12 @@ export function BentoCard({ item }: BentoCardProps) {
 
       {item.pdfLink && (
         <a
-          href={item.pdfLink}
+          href={certificateUrl(item.pdfLink)}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-block font-mono text-xs tracking-wide text-luxury-gold transition-opacity hover:opacity-80"
+          className="mt-5 inline-block border border-luxury-gold/60 px-4 py-3 text-sm font-medium text-luxury-gold transition-colors hover:bg-luxury-gold hover:text-charcoal-950"
         >
-          View Certificate →
+          View Achievement Certificate
         </a>
       )}
     </article>

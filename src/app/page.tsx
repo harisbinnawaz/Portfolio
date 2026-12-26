@@ -71,7 +71,11 @@ export default async function HomePage() {
         <>
           <SectionDivider />
           <section className="px-6 py-section-sm md:py-20 md:px-16 lg:px-24">
-            <AchievementsBento profile={profile} items={achievements} />
+            <AchievementsBento
+              profile={profile}
+              items={achievements}
+              projects={mechanics}
+            />
           </section>
         </>
       )}

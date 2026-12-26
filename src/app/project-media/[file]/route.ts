@@ -39,7 +39,19 @@ export async function GET(
     const value = response.headers.get(key);
     if (value) out.set(key, value);
   }
-  if (file.endsWith(".pdf"))
-    out.set("content-disposition", 'attachment; filename="document.pdf"');
+  if (file.endsWith(".pdf")) {
+    const view =
+      new URL(req.url).searchParams.get("view") === "certificate" &&
+      out.get("content-type")?.split(";")[0] === "application/pdf";
+    if (view) {
+      out.set(
+        "content-security-policy",
+        "default-src 'none'; frame-ancestors 'self'",
+      );
+      out.set("content-disposition", 'inline; filename="FYP-certificate.pdf"');
+    } else {
+      out.set("content-disposition", 'attachment; filename="document.pdf"');
+    }
+  }
   return new Response(response.body, { status: response.status, headers: out });
 }

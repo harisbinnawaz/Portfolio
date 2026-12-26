@@ -2,15 +2,35 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { AchievementItem } from "@/types";
 import type { PortfolioProfile } from "@/lib/data/profile";
 import { GraduationCap } from "lucide-react";
+import { ProjectImage } from "@/components/ProjectImage";
+import { assetUrl, type Project } from "@/lib/projects";
 import { BentoCard } from "./BentoCard";
 export function AchievementsBento({
   profile: p,
   items,
+  projects,
 }: {
   profile: PortfolioProfile;
   items: AchievementItem[];
+  projects: Project[];
 }) {
   const education = !!(p.degree || p.university);
+  // A shared certificate links an award to the published project that owns its photos.
+  const photos = new Map(
+    projects.flatMap(({ details }) => {
+      const media = details.media ?? [];
+      const photo = media.find((m) => m.kind === "Achievement photo");
+      return photo
+        ? media
+            .filter((m) => m.kind === "Certificate")
+            .map((m) => [assetUrl(m), photo] as const)
+        : [];
+    }),
+  );
+  const featured = items.find(
+    (item) => item.pdfLink && photos.has(item.pdfLink),
+  );
+  const photo = featured?.pdfLink ? photos.get(featured.pdfLink) : undefined;
   return (
     <div id="recognition">
       <SectionHeading title={p.achievements_heading} />
@@ -25,15 +45,35 @@ export function AchievementsBento({
             {p.cgpa && <p className="mt-2 text-luxury-warm">CGPA {p.cgpa}</p>}
           </article>
         )}
-        {items.map((item, i) =>
-          education && i === 0 ? (
-            <div key={item.id} className="col-span-6 md:col-span-3">
-              <BentoCard item={item} />
+        {photo && featured && (
+          <>
+            <figure className="col-span-6 flex flex-col justify-center gap-3 border border-charcoal-600 bg-charcoal-900 p-3 md:col-span-3 md:row-span-2 md:col-start-4 md:row-start-1">
+              <ProjectImage
+                src={assetUrl(photo)}
+                alt={photo.alt || photo.caption || featured.subtitle}
+              />
+              {photo.caption && (
+                <figcaption className="px-2 pb-1 text-sm text-luxury-warm">
+                  {photo.caption}
+                </figcaption>
+              )}
+            </figure>
+            <div className="col-span-6 md:col-span-3">
+              <BentoCard item={featured} />
             </div>
-          ) : (
-            <BentoCard key={item.id} item={item} />
-          ),
+          </>
         )}
+        {items
+          .filter((item) => item !== featured)
+          .map((item, i) =>
+            education && !featured && i === 0 ? (
+              <div key={item.id} className="col-span-6 md:col-span-3">
+                <BentoCard item={item} />
+              </div>
+            ) : (
+              <BentoCard key={item.id} item={item} />
+            ),
+          )}
       </div>
     </div>
   );

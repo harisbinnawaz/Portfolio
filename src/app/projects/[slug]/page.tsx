@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject } from "@/lib/data/projects";
 import { getProfile } from "@/lib/data/fetch";
-import { assetUrl, sections, duration } from "@/lib/projects";
+import { assetUrl, certificateUrl, sections, duration } from "@/lib/projects";
 import { Stack } from "@/components/ProjectGallery";
 import { ProjectImage } from "@/components/ProjectImage";
 
@@ -140,8 +140,13 @@ export default async function ProjectPage({ params }: Props) {
         ?.filter((m) => m.kind === "Certificate")
         .map((m) => (
           <div key={m.path} className="mb-8">
-            <a href={assetUrl(m)} className="text-luxury-gold underline">
-              {m.caption || "Download certificate"} (PDF)
+            <a
+              href={certificateUrl(assetUrl(m))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-luxury-gold underline"
+            >
+              View Achievement Certificate
             </a>
           </div>
         ))}

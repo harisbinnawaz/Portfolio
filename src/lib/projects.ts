@@ -82,6 +82,11 @@ export function slugify(title: string) {
     .slice(0, 100)
     .replace(/^-|-$/g, "");
 }
+export function certificateUrl(path: string) {
+  return path.startsWith("/project-media/") && path.endsWith(".pdf")
+    ? path + "?view=certificate"
+    : path;
+}
 export function assetUrl(asset: Asset) {
   return "/project-media/" + asset.path;
 }
