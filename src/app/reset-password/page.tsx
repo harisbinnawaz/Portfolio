@@ -15,6 +15,18 @@ export default function PasswordPage() {
   );
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [remaining, setRemaining] = useState(0);
+  const coolingDown = mode === "request" && remaining > 0;
+
+  // A second recovery request replaces the verifier for the last link.
+  useEffect(() => {
+    if (!coolingDown) return;
+    const timer = window.setInterval(() => {
+      setRemaining((seconds) => Math.max(0, seconds - 1));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [coolingDown]);
+
   useEffect(() => {
     let active = true;
     const callback = /[?#&](code|error|access_token)=/.test(
@@ -47,7 +59,7 @@ export default function PasswordPage() {
   }, []);
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (busy) return;
+    if (busy || coolingDown) return;
     const form = event.currentTarget;
     const fields = new FormData(form);
     setBusy(true);
@@ -59,14 +71,26 @@ export default function PasswordPage() {
           String(fields.get("email")).trim(),
           { redirectTo: window.location.origin + "/reset-password" },
         );
+        if (
+          error?.status === 429 ||
+          error?.code === "over_email_send_rate_limit"
+        ) {
+          const seconds = error.message.match(/after (\d+) seconds?/i)?.[1];
+          setRemaining(seconds ? Number(seconds) : 60);
+          setMessage(
+            "Too many reset requests. This attempt did not send an email. Wait before trying again. Email delivery limits may last longer.",
+          );
+          return;
+        }
         if (error) {
           setMessage(
             "Unable to send a link right now. Please try again later.",
           );
           return;
         }
+        setRemaining(60);
         setMessage(
-          "If the account is eligible, open the email link in this same browser to set your password.",
+          "If the account is eligible, open the newest email link in this same browser. Check spam before requesting another link.",
         );
       } else if (mode === "change") {
         const password = String(fields.get("password"));
@@ -136,12 +160,17 @@ export default function PasswordPage() {
                 ))}
               </>
             )}
-            <button disabled={busy} className={adminButtonPrimaryClass}>
+            <button
+              disabled={busy || coolingDown}
+              className={adminButtonPrimaryClass}
+            >
               {busy
                 ? "Please wait…"
-                : mode === "request"
-                  ? "Email me a link"
-                  : "Save password"}
+                : coolingDown
+                  ? `Retry in ${remaining}s`
+                  : mode === "request"
+                    ? "Email me a link"
+                    : "Save password"}
             </button>
           </form>
         )}
