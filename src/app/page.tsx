@@ -8,7 +8,7 @@ import { getProjects } from "@/lib/data/projects";
 import { AchievementsBento } from "@/components/AchievementsBento/AchievementsBento";
 import { TechnicalArsenal } from "@/components/TechnicalArsenal/TechnicalArsenal";
 import { Footer } from "@/components/Footer/Footer";
-import { SectionDivider } from "@/components/ui/SectionDivider";
+import { RevealSections } from "@/components/RevealSections";
 import {
   getAchievements,
   getExperience,
@@ -63,7 +63,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   if ((await searchParams).view === "full") {
     const data = await sections;
     return (
-      <main className="min-h-screen bg-charcoal-950">
+      <main className="portfolio min-h-screen bg-charcoal-950">
         <Navigation profile={profile} visible={data.visible} />
         <Hero profile={profile} hasProjects={data.mechanics.length > 0} />
         <HomeSections data={data} />
@@ -72,7 +72,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   }
 
   return (
-    <main className="min-h-screen bg-charcoal-950">
+    <main className="portfolio min-h-screen bg-charcoal-950">
       <Suspense fallback={null}>
         <HomeNavigation sections={sections} />
       </Suspense>
@@ -116,47 +116,34 @@ function HomeSections({ data }: { data: Sections }) {
   } = data;
   return (
     <>
-      <SectionDivider />
-      <section className="px-6 py-section-sm md:py-20 md:px-16 lg:px-24">
+      <section className="paper px-6 py-section-sm md:py-20 md:px-16 lg:px-24">
         <ExperienceTimeline title={profile.work_heading} items={experience} />
       </section>
       {mechanics.length > 0 && (
-        <>
-          <SectionDivider />
-          <section className="px-6 py-section-sm md:py-20 md:px-16 lg:px-24">
-            <ProjectGallery
-              title={profile.mechanics_heading}
-              subtitle={profile.mechanics_intro}
-              items={mechanics}
-            />
-          </section>
-        </>
+        <section className="px-6 py-section-sm md:py-20 md:px-16 lg:px-24">
+          <ProjectGallery
+            title={profile.mechanics_heading}
+            subtitle={profile.mechanics_intro}
+            items={mechanics}
+          />
+        </section>
       )}
       {Object.keys(arsenal).length > 0 && (
-        <>
-          <SectionDivider />
-          <section className="px-6 py-section-sm md:py-20 md:px-16 lg:px-24">
-            <TechnicalArsenal
-              title={profile.skills_heading}
-              arsenal={arsenal}
-            />
-          </section>
-        </>
+        <section className="paper px-6 py-section-sm md:py-20 md:px-16 lg:px-24">
+          <TechnicalArsenal title={profile.skills_heading} arsenal={arsenal} />
+        </section>
       )}
       {showEducation && (
-        <>
-          <SectionDivider />
-          <section className="px-6 py-section-sm md:py-20 md:px-16 lg:px-24">
-            <AchievementsBento
-              profile={profile}
-              items={achievements}
-              projects={mechanics}
-            />
-          </section>
-        </>
+        <section className="paper px-6 py-section-sm md:py-20 md:px-16 lg:px-24">
+          <AchievementsBento
+            profile={profile}
+            items={achievements}
+            projects={mechanics}
+          />
+        </section>
       )}
-      <SectionDivider />
       <Footer profile={profile} />
+      <RevealSections />
     </>
   );
 }

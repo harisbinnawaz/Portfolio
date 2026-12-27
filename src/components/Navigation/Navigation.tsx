@@ -24,10 +24,16 @@ export function Navigation({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const closeMenu = () => setMobileOpen(false);
+    desktop.addEventListener("change", closeMenu);
     const onScroll = () => setScrolled(window.scrollY > 80);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      desktop.removeEventListener("change", closeMenu);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -51,17 +57,17 @@ export function Navigation({
       }}
       aria-label="Main"
       className={cn(
-        "fixed top-0 z-50 w-full bg-charcoal-950/80 backdrop-blur-md transition-colors duration-300",
+        "paper masthead fixed top-0 z-50 w-full bg-charcoal-950/95 backdrop-blur-md transition-colors duration-300",
         scrolled && "border-b border-charcoal-600/30",
       )}
     >
       <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-4 md:px-16 lg:px-24">
         <a
           href="#"
-          className="font-serif text-lg tracking-wide text-luxury-gold transition-opacity hover:opacity-80"
-          aria-label={`${profile.initials || profile.display_name || "Home"} — Home`}
+          onClick={() => setMobileOpen(false)}
+          className="inline-flex min-h-10 items-center gap-2 font-sans text-sm font-medium tracking-wide text-luxury-gold"
         >
-          {profile.initials || profile.display_name || "Home"}
+          {profile.initials.trim() || "Home"}
         </a>
 
         <ul className="hidden items-center gap-8 lg:flex">
@@ -70,7 +76,7 @@ export function Navigation({
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="font-sans text-sm font-light tracking-wide text-luxury-warm/70 transition-colors hover:text-luxury-ivory"
+                  className="font-sans text-sm tracking-wide text-luxury-warm transition-colors hover:text-luxury-ivory"
                 >
                   {link.label}
                 </a>
@@ -82,7 +88,7 @@ export function Navigation({
               <a
                 href={profile.resume_url}
                 download
-                className="border border-luxury-gold/50 px-4 py-2 text-sm tracking-wide text-luxury-gold transition-colors duration-300 hover:bg-luxury-gold hover:text-charcoal-950"
+                className="border border-luxury-gold/50 px-4 py-2 text-sm tracking-wide text-luxury-gold transition-colors duration-300 hover:bg-luxury-gold/10 hover:border-luxury-gold"
               >
                 Download CV
               </a>
@@ -95,6 +101,7 @@ export function Navigation({
           className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
           onClick={() => setMobileOpen((open) => !open)}
           aria-expanded={mobileOpen}
+          aria-controls="mobile-links"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
         >
           <span
@@ -118,8 +125,13 @@ export function Navigation({
         </button>
       </div>
 
-      {mobileOpen && (
-        <div className="overflow-hidden border-t border-charcoal-600/30 bg-charcoal-950/95 lg:hidden">
+      <div
+        id="mobile-links"
+        inert={!mobileOpen}
+        data-open={mobileOpen}
+        className="mobile-links lg:hidden"
+      >
+        <div className="overflow-hidden">
           <ul className="flex flex-col gap-1 px-6 py-6">
             {NAV_LINKS.filter((link) => visible.includes(link.href)).map(
               (link) => (
@@ -139,7 +151,7 @@ export function Navigation({
                 <a
                   href={profile.resume_url}
                   download
-                  className="inline-block border border-luxury-gold/50 px-5 py-2.5 text-sm tracking-wide text-luxury-gold transition-colors hover:bg-luxury-gold hover:text-charcoal-950"
+                  className="inline-block border border-luxury-gold/50 px-5 py-2.5 text-sm tracking-wide text-luxury-gold transition-colors hover:bg-luxury-gold/10 hover:border-luxury-gold"
                   onClick={() => setMobileOpen(false)}
                 >
                   Download CV
@@ -148,7 +160,7 @@ export function Navigation({
             )}
           </ul>
         </div>
-      )}
+      </div>
     </nav>
   );
 }

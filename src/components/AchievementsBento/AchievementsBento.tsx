@@ -38,7 +38,14 @@ export function AchievementsBento({
         {education && (
           <article className="col-span-6 border border-charcoal-600 bg-charcoal-900 p-6 md:col-span-3">
             <GraduationCap className="text-luxury-gold" aria-hidden />
-            <h3 className="mt-6 font-serif text-2xl text-luxury-ivory">
+            {p.education_period && (
+              <p className="mt-4 font-mono text-xs uppercase tracking-widest text-luxury-gold">
+                {p.education_period}
+              </p>
+            )}
+            <h3
+              className={`${p.education_period ? "mt-2" : "mt-6"} font-serif text-2xl text-luxury-ivory`}
+            >
               {p.degree}
             </h3>
             <p className="mt-3 text-luxury-silver">{p.university}</p>

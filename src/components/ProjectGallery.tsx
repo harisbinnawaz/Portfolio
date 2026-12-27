@@ -5,9 +5,15 @@ import { SectionHeading } from "./ui/SectionHeading";
 import { assetUrl, type Project, duration } from "@/lib/projects";
 export function Stack({ items }: { items: string[] }) {
   return items.length ? (
-    <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-luxury-warm">
+    <ul
+      aria-label="Technology stack"
+      className="flex flex-wrap gap-2 text-sm font-medium text-luxury-ivory"
+    >
       {items.map((name) => (
-        <li className="border-b border-luxury-gold/40 pb-1" key={name}>
+        <li
+          className="max-w-full rounded-full border border-luxury-gold/80 bg-luxury-ivory/10 px-3 py-1.5 text-center [overflow-wrap:anywhere]"
+          key={name}
+        >
           {name}
         </li>
       ))}
@@ -81,7 +87,7 @@ export function ProjectGallery({
                 )}
                 <Stack items={p.tech_stack} />
                 {p.slug && (
-                  <span className="mt-3 inline-flex w-fit items-center gap-4 border border-luxury-gold/60 px-5 py-3 text-sm font-medium text-luxury-gold transition-colors group-hover:bg-luxury-gold group-hover:text-charcoal-950">
+                  <span className="mt-3 inline-flex w-fit items-center gap-4 border border-luxury-gold/60 px-5 py-3 text-sm font-medium text-luxury-gold transition-colors group-hover:bg-luxury-gold/10 group-hover:border-luxury-gold group-focus-visible:border-luxury-gold">
                     View Case Study <ArrowUpRight size={17} aria-hidden />
                   </span>
                 )}
@@ -89,7 +95,7 @@ export function ProjectGallery({
             </>
           );
           const style =
-            "group flex min-w-0 flex-col overflow-hidden border bg-charcoal-900 [overflow-wrap:anywhere] transition-colors hover:border-luxury-gold " +
+            "project-card group flex min-w-0 flex-col overflow-hidden border bg-charcoal-900 [overflow-wrap:anywhere] transition-colors hover:border-luxury-gold " +
             (p.featured ? "border-luxury-gold/50" : "border-charcoal-600");
           return p.slug ? (
             <Link className={style} href={"/projects/" + p.slug} key={p.id}>

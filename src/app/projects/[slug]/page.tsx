@@ -41,7 +41,7 @@ export default async function ProjectPage({ params }: Props) {
   const awards = d.media?.filter((m) => m.kind === "Achievement photo") ?? [];
   const screenshots = d.media?.filter((m) => m.kind === "Screenshot") ?? [];
   return (
-    <main className="mx-auto max-w-5xl px-6 py-9 leading-7 text-luxury-warm/90 [overflow-wrap:anywhere] md:px-12">
+    <main className="case-study mx-auto max-w-5xl px-6 py-9 leading-7 text-luxury-warm/90 [overflow-wrap:anywhere] md:px-12">
       <Link className="text-luxury-gold hover:underline" href="/#mechanics">
         ← All projects
       </Link>

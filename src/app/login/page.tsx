@@ -1,13 +1,19 @@
 "use client";
 
+import Link from "next/link";
+import { resolveAlias } from "./alias";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { adminInputClass, adminLabelClass, adminButtonPrimaryClass } from "@/components/admin/admin-styles";
+import {
+  adminInputClass,
+  adminLabelClass,
+  adminButtonPrimaryClass,
+} from "@/components/admin/admin-styles";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("");
+  const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -17,23 +23,33 @@ export default function LoginPage() {
     setLoading(true);
     setError(null);
 
-    const supabase = createClient();
-    const { data, error: authError } = await supabase.auth.signInWithPassword({ email, password });
-
-    if (authError) {
-      setError(authError.message);
+    try {
+      const login = identifier.trim();
+      const email = login.includes("@") ? login : await resolveAlias(login);
+      const invalid = "Check your username or email and password.";
+      if (!email) return setError(invalid);
+      const supabase = createClient();
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+      if (error)
+        return setError(
+          error.status === 429
+            ? "Too many attempts. Try again later."
+            : invalid,
+        );
+      if (data.user?.app_metadata?.portfolio_admin !== true) {
+        await supabase.auth.signOut({ scope: "local" });
+        return setError(invalid);
+      }
+      router.replace("/admin");
+      router.refresh();
+    } catch {
+      setError("Unable to connect. Please try again.");
+    } finally {
       setLoading(false);
-      return;
     }
-
-    if (data.user?.app_metadata?.portfolio_admin !== true) {
-      await supabase.auth.signOut();
-      setError("Administrator access required.");
-      setLoading(false);
-      return;
-    }
-    router.push("/admin");
-    router.refresh();
   };
 
   return (
@@ -51,22 +67,26 @@ export default function LoginPage() {
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-luxury-gold">
           Secure Access
         </p>
-        <h1 className="mt-3 font-serif text-3xl text-luxury-ivory">Admin Sign In</h1>
+        <h1 className="mt-3 font-serif text-3xl text-luxury-ivory">
+          Admin Sign In
+        </h1>
         <div className="my-6 h-px w-12 bg-luxury-gold/50" />
 
         <form onSubmit={(e) => void handleSubmit(e)} className="space-y-5">
           <div>
-            <label htmlFor="email" className={adminLabelClass}>
-              Email
+            <label htmlFor="username" className={adminLabelClass}>
+              Username or email
             </label>
             <input
-              id="email"
-              type="email"
+              id="username"
+              type="text"
+              autoCapitalize="none"
+              spellCheck={false}
               required
-              autoComplete="email"
+              autoComplete="username"
               className={adminInputClass}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              value={identifier}
+              onChange={(e) => setIdentifier(e.target.value)}
             />
           </div>
           <div>
@@ -83,11 +103,23 @@ export default function LoginPage() {
               onChange={(e) => setPassword(e.target.value)}
             />
           </div>
-          {error && <p className="font-sans text-sm text-red-400/90">{error}</p>}
-          <button type="submit" disabled={loading} className={`w-full ${adminButtonPrimaryClass}`}>
+          {error && (
+            <p className="font-sans text-sm text-red-400/90">{error}</p>
+          )}
+          <button
+            type="submit"
+            disabled={loading}
+            className={`w-full ${adminButtonPrimaryClass}`}
+          >
             {loading ? "Signing in…" : "Enter Dashboard"}
           </button>
         </form>
+        <Link
+          href="/reset-password"
+          className="mt-6 inline-block text-sm text-luxury-gold underline"
+        >
+          Set or reset password
+        </Link>
       </div>
     </div>
   );

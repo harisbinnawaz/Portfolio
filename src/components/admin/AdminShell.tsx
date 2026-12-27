@@ -13,6 +13,7 @@ const NAV = [
   { href: "/admin/achievements", label: "Achievements" },
   { href: "/admin/arsenal", label: "Skills" },
   { href: "/admin/theme", label: "Theme" },
+  { href: "/reset-password", label: "Change password" },
 ] as const;
 
 export function AdminShell({ children }: { children: React.ReactNode }) {

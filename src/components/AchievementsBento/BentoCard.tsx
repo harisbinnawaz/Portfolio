@@ -69,7 +69,7 @@ export function BentoCard({ item }: BentoCardProps) {
     <article
       className={cn(
         sizeClasses[item.size],
-        "group relative h-full rounded-sm border border-charcoal-600/30 bg-charcoal-800 p-6 transition-all duration-300 hover:border-charcoal-500/50 hover:bg-charcoal-700",
+        "group relative h-full rounded-sm border border-charcoal-600/30 bg-charcoal-800 p-6 transition-all duration-300 hover:border-charcoal-500/50 hover:bg-charcoal-900",
         isLarge && "border-l-4 border-l-luxury-gold",
       )}
     >
